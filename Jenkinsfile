@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -20,6 +21,17 @@ pipeline {
                     test -f server.js
                     test -f Dockerfile
                     echo "All required project files exist."
+                '''
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                sh '''
+                    docker run --rm \
+                        -v "$WORKSPACE:/app" \
+                        -w /app \
+                        node:24-alpine npm test
                 '''
             }
         }
