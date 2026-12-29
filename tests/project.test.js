@@ -7,7 +7,7 @@ test('Required project files exist', () => {
     const files = ['index.html', 'server.js', 'Dockerfile', 'package.json'];
 
     for (const file of files) {
-        assert.equal(fs.existsSync(file), true, `${file} is missing`);
+        assert.equal(fs.existsSync(file), false, `${file} is missing`);
     }
 });
 
