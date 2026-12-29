@@ -29,8 +29,8 @@ pipeline {
             steps {
                 sh '''
                     docker run --rm \
-                        -v "$WORKSPACE:/app" \
-                        -w /app \
+                        --volumes-from jenkins \
+                        -w "$WORKSPACE" \
                         node:24-alpine npm test
                 '''
             }
