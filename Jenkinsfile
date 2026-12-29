@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -49,6 +48,43 @@ pipeline {
                         docker push $IMAGE_NAME:latest
 
                         docker logout
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy to Azure') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'azure-jenkins-sp',
+                    usernameVariable: 'AZURE_CLIENT_ID',
+                    passwordVariable: 'AZURE_CLIENT_SECRET'
+                )]) {
+                    sh '''
+                        docker run --rm \
+                            -e AZURE_CLIENT_ID \
+                            -e AZURE_CLIENT_SECRET \
+                            --entrypoint /bin/sh \
+                            mcr.microsoft.com/azure-cli:latest \
+                            -c '
+                                az login \
+                                    --service-principal \
+                                    -u "$AZURE_CLIENT_ID" \
+                                    -p "$AZURE_CLIENT_SECRET" \
+                                    --tenant "45f37446-1f6d-4db0-9ccf-38bb9f76bb00" &&
+
+                                az account set \
+                                    --subscription "Azure subscription 1" &&
+
+                                az webapp config container set \
+                                    --resource-group rg-my-portfolio \
+                                    --name my-portfolio-irza-2026 \
+                                    --container-image-name irzasaqibmurtaza/my-portfolio:1.0 &&
+
+                                az webapp restart \
+                                    --resource-group rg-my-portfolio \
+                                    --name my-portfolio-irza-2026
+                            '
                     '''
                 }
             }
