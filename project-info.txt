@@ -1,2 +1,2 @@
 Project: My Portfolio
-Description: A personal portfolio website.
+Description: A DevOps-enabled portfolio deployed using Jenkins, GitHub Actions, Docker, and Azure.
