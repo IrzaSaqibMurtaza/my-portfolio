@@ -39,8 +39,8 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh '''
-                    docker build -t $IMAGE_NAME:1.0 .
-                    docker tag $IMAGE_NAME:1.0 $IMAGE_NAME:latest
+                    docker build -t $IMAGE_NAME:1.1 .
+                    docker tag $IMAGE_NAME:1.1 $IMAGE_NAME:latest
                 '''
             }
         }
@@ -56,7 +56,7 @@ pipeline {
                         echo "$DOCKERHUB_TOKEN" | docker login \
                             -u "$DOCKERHUB_USERNAME" --password-stdin
 
-                        docker push $IMAGE_NAME:1.0
+                        docker push $IMAGE_NAME:1.1
                         docker push $IMAGE_NAME:latest
 
                         docker logout
@@ -91,7 +91,7 @@ pipeline {
                                 az webapp config container set \
                                     --resource-group rg-my-portfolio \
                                     --name my-portfolio-irza-2026 \
-                                    --container-image-name irzasaqibmurtaza/my-portfolio:1.0 &&
+                                    --container-image-name irzasaqibmurtaza/my-portfolio:1.1 &&
 
                                 az webapp restart \
                                     --resource-group rg-my-portfolio \

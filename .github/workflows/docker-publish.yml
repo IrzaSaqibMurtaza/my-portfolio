@@ -37,5 +37,5 @@ jobs:
           context: .
           push: true
           tags: |
-            irzasaqibmurtaza/my-portfolio:1.0
+            irzasaqibmurtaza/my-portfolio:1.1
             irzasaqibmurtaza/my-portfolio:latest

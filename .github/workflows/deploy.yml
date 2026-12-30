@@ -30,4 +30,4 @@ jobs:
         uses: azure/webapps-deploy@v3
         with:
           app-name: my-portfolio-irza-2026
-          images: irzasaqibmurtaza/my-portfolio:1.0
+          images: irzasaqibmurtaza/my-portfolio:1.1
